@@ -1,8 +1,10 @@
-<!-- Floating card with email (copy), résumé link and a "Write me a message" button. -->
+<!-- Floating card with email (copy), a résumé or Telegram link and a "Write me a message" button. -->
 <script setup lang="ts">
+import type { ContactCardLink } from "@/data/links";
+
 defineProps<{
   email: string;
-  resume: { href: string; label: string; value: string };
+  link: ContactCardLink;
   photo: string;
 }>();
 </script>
@@ -11,13 +13,14 @@ defineProps<{
   <div class="links-contact-card">
     <LinksEmailRow :email="email" />
     <span aria-hidden="true" class="links-contact-card__divider" />
-    <a class="links-contact-card__row" :href="resume.href" target="_blank" rel="noopener noreferrer">
+    <a class="links-contact-card__row" :href="link.href" target="_blank" rel="noopener noreferrer">
       <span class="links-contact-card__chip">
-        <IconFileTextDuotone class="links-contact-card__chip-icon" />
+        <IconTelegramLogo v-if="link.icon === 'telegram'" class="links-contact-card__chip-icon" />
+        <IconFileTextDuotone v-else class="links-contact-card__chip-icon" />
       </span>
       <span class="links-contact-card__text">
-        <span class="links-contact-card__label">{{ resume.label }}</span>
-        <span class="links-contact-card__plain">{{ resume.value }}</span>
+        <span class="links-contact-card__label">{{ link.label }}</span>
+        <span class="links-contact-card__plain">{{ link.value }}</span>
       </span>
       <IconArrowUpRight class="links-contact-card__trail links-contact-card__trail--arrow" />
     </a>

@@ -390,6 +390,7 @@ function inputValue(event: Event): string {
 
   &__again {
     height: 40px;
+    border-radius: 12px;
     margin-top: 8px;
     padding-inline: 20px;
     font-family: var(--font-sans);

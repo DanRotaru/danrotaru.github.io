@@ -16,7 +16,9 @@ type SupportMethod = {
   description: string;
   fields: SupportField[];
   /** Optional external link. With `logo` or `brand`, it renders as a branded pay button. */
-  link?: { label: string; href: string; logo?: string; brand?: "wise" };
+  link?: { label: string; href: string; logo?: string; brand?: "wise" | "binance" };
+  /** Optional referral link, shown as a round icon button next to the branded pay button. */
+  invite?: { label: string; href: string };
 };
 
 export const supportMethods: SupportMethod[] = [
@@ -28,8 +30,8 @@ export const supportMethods: SupportMethod[] = [
       { label: "Bitcoin (BTC)", value: "12zovCpUc7xDVdpWKwfYGUxs4LSNx6ALEb", mono: true },
       { label: "USDT (ERC-20)", value: "0x983e0d5860ab3cf42032f202b202bb437e492bd0", mono: true },
       { label: "USDT (TRC-20)", value: "TThaUjM583QJaEPzhgJj8vCp4E4WCDrPBY", mono: true },
-      { label: "Binance UID", value: "145677023", mono: true },
     ],
+    link: { label: "Pay with Binance", href: "https://app.binance.com/uni-qr/28Ztdhos", brand: "binance" },
   },
   {
     id: "wise",
@@ -37,6 +39,7 @@ export const supportMethods: SupportMethod[] = [
     description: "Low-fee transfers in almost any currency.",
     fields: [],
     link: { label: "Pay with Wise", href: "https://wise.com/pay/me/danr457", brand: "wise" },
+    invite: { label: "Join Wise with my invite link", href: "https://wise.com/invite/dic/danr457" },
   },
   {
     id: "mia",

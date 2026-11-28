@@ -1,7 +1,16 @@
 <!-- Link-in-bio header: banner, avatar, name, contact card and bio. -->
 <script setup lang="ts">
-import { linksProfile, linksResume } from "@/data/links";
+import { SHOW_RESUME_PAGE, linksProfile, linksResume, linksTelegram } from "@/data/links";
 import { site } from "@/lib/site";
+
+// `?resume` in the URL swaps the Telegram row for the résumé. The page is prerendered,
+// so the query is read after mount to keep hydration consistent.
+const route = useRoute();
+const showResume = ref(SHOW_RESUME_PAGE);
+onMounted(() => {
+  if ("resume" in route.query) showResume.value = true;
+});
+const contactLink = computed(() => (showResume.value ? linksResume : linksTelegram));
 </script>
 
 <template>
@@ -39,7 +48,7 @@ import { site } from "@/lib/site";
           </p>
         </div>
         <div class="links-hero__card">
-          <LinksContactCard :email="site.email" :resume="linksResume" :photo="linksProfile.photo" />
+          <LinksContactCard :email="site.email" :link="contactLink" :photo="linksProfile.photo" />
         </div>
         <p class="links-hero__bio">{{ linksProfile.bio }}</p>
       </div>

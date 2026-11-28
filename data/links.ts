@@ -10,19 +10,30 @@ export const linksProfile = {
   bio: "I build production web apps end to end, from the interface to the AI systems behind it.",
 };
 
-export const linksResume = { href: "/static/resume.pdf", label: "Resume", value: "View PDF" };
+/** Show the résumé row in the contact card. When false, the Telegram row is shown instead.
+ *  Visiting /links?resume flips it to true for that visit. */
+export const SHOW_RESUME_PAGE = false;
+
+export type ContactCardLink = { href: string; label: string; value: string; icon: "resume" | "telegram" };
+
+export const linksResume: ContactCardLink = { href: "/static/brand/resume.pdf", label: "Resume", value: "View PDF", icon: "resume" };
+
+export const linksTelegram: ContactCardLink = {
+  href: site.socials.telegram,
+  label: "Telegram",
+  value: "Fastest way to write me",
+  icon: "telegram",
+};
 
 /** "On the site" cards. Counts and featured items are filled in from data at render time. */
 export const linksSite = {
-  about: { href: "/about", eyebrow: "3+ years building", title: "About", kicker: "Read", text: "Journey, skills & experience" },
+  about: { href: "/about", eyebrow: "Coding since 2014", title: "About", kicker: "Read", text: "Journey, skills & experience" },
   projects: { href: "/projects", title: "Projects", kicker: "Featured", featuredSlug: "cepret" },
   blog: { href: "/blog", title: "Blog" },
   toolbox: {
     href: "/toolbox",
-    title: "Toolbox",
+    title: "Favorite Software",
     kicker: "Daily",
-    text: "Zed, Claude Code, Ghostty",
-    image: "/static/tools/hardware-macbook.jpg",
   },
 };
 

@@ -38,7 +38,7 @@ assets/styles/
   _reset.scss, _base.scss, _keyframes.scss
   _blocks.scss              Global reusable blocks (container, glass-pill, button, heading, rail-node...)
   main.scss                 Entry, registered in nuxt.config.ts `css`
-public/static/              Static assets (images, icons, resume.pdf), served at /static/...
+public/static/              Static assets (images, icons, brand/resume.pdf), served at /static/...
 ```
 
 ## Components

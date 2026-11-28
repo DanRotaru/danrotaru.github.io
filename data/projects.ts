@@ -1,10 +1,10 @@
 // Projects shown on /projects: everything from https://dan13.me/projects
-// (web apps, tools, Chrome extensions, a desktop app, a library), in the same
+// (web apps, tools, Chrome extensions, desktop apps, Windhawk mods, a library), in the same
 // order. Rendered with the "Curated work" layout; cards are static previews
 // and the links open the live app. Screenshots: /public/projects/<slug>/.
 //
 // `launched` ("YYYY-MM") comes from the GitHub repo creation date where there
-// is one. Otherwise: Cepret.md / Movie Shuffle = first HTTPS certificate of the
+// is one. Otherwise: Cepret.md / Movie Shuffle / Origin = first HTTPS certificate of the
 // domain; QuickCConverter / JSON & Code Viewer = when they were added to the
 // previous site. Adjust if you remember better.
 
@@ -45,6 +45,8 @@ export function formatLaunched(value: string): string {
 }
 
 const chromeStore = "https://chromewebstore.google.com/detail";
+const windhawkMods = "https://windhawk.net/mods";
+const windhawkRepo = "https://github.com/DanRotaru/windhawk-mods/tree/master";
 
 const gradients: Record<HomeWorkAccent, string> = {
   pink: "linear-gradient(145deg, #831843 0%, #DB2777 40%, #f472b6 75%, #fbcfe8 100%)",
@@ -56,7 +58,7 @@ const gradients: Record<HomeWorkAccent, string> = {
 type SideProjectInput = {
   slug: string;
   title: string;
-  category: "Web app" | "Web tool" | "Chrome extension" | "Desktop app" | "Library";
+  category: "Web app" | "Web tool" | "Chrome extension" | "Desktop app" | "Windhawk mod" | "Library";
   /** "YYYY-MM". */
   launched: string;
   tagline: string;
@@ -167,6 +169,50 @@ export const sideProjects: WorkItem[] = [
     linkLabel: "Open the app",
   }),
   sideProject({
+    slug: "route-distance",
+    title: "Route Distance",
+    category: "Web app",
+    launched: "2026-11",
+    tagline: "Set your speed, see your travel time",
+    description:
+      "Plan a route with multiple stops and see the distance, the travel time at your own speed, or the speed you need to arrive on time, by car, motorcycle, bicycle, running or walking.",
+    tech: ["Web app", "JS/TS", "Open source"],
+    highlights: [
+      "Routes with multiple stops",
+      "Travel time at your own speed, not an average driver's",
+      "Or the speed you need to arrive on time",
+      "Car, motorcycle, bike, run and walk",
+    ],
+    shots: ["route-distance.webp"],
+    size: [1200, 630],
+    accent: "blue",
+    liveUrl: "https://dan13.me/route-distance/",
+    repoUrl: "https://github.com/DanRotaru/route-distance",
+    linkLabel: "Open the app",
+  }),
+  sideProject({
+    slug: "webp-convert",
+    title: "WebP Converter",
+    category: "Web tool",
+    launched: "2026-07",
+    tagline: "Batch convert and resize images to WebP, right in the browser",
+    description:
+      "A free, private bulk image converter: convert JPG, PNG, GIF, SVG, BMP, ICO and AVIF to WebP and bulk-resize images in your browser. Nothing is uploaded, no sign-up, no limits.",
+    tech: ["Web tool", "JS/TS", "Open source"],
+    highlights: [
+      "JPG, PNG, GIF, SVG, BMP, ICO and AVIF to WebP",
+      "Batch conversion with ZIP download",
+      "Bulk resizing and adjustable quality",
+      "Runs locally: images never leave your device",
+    ],
+    shots: ["webp-convert.webp"],
+    size: [1200, 630],
+    accent: "gray",
+    liveUrl: "https://dan13.me/webp-convert/",
+    repoUrl: "https://github.com/DanRotaru/webp-convert",
+    linkLabel: "Open the tool",
+  }),
+  sideProject({
     slug: "material-design-icons",
     title: "Material Design Icons",
     category: "Web tool",
@@ -174,7 +220,7 @@ export const sideProjects: WorkItem[] = [
     tagline: "7,000+ open-source icons, the fastest way to grab the one you need",
     description:
       "An open-source icon viewer for designers and developers. Search 7,000+ Material Design icons and take the one you need: copy it as HTML, CSS, a data path or encoded, or just download it.",
-    tech: ["Web tool", "JavaScript", "SVG", "CSS", "Open source"],
+    tech: ["Web tool", "JS/TS", "Open source"],
     highlights: [
       "7,000+ icons with instant keyword and tag search",
       "Copy as HTML tag, CSS, data path or encoded SVG",
@@ -195,7 +241,7 @@ export const sideProjects: WorkItem[] = [
     tagline: "Lightning-fast currency conversions right in the browser",
     description:
       "Quick Currency Converter is the fastest currency converter extension: select an amount on any page or open the popup with a shortcut, convert into several currencies at once and make it yours with themes.",
-    tech: ["Chrome extension", "JavaScript"],
+    tech: ["Chrome extension", "JS/TS"],
     highlights: [
       "Convert a selected amount on any page",
       "Several currencies side by side",
@@ -216,7 +262,7 @@ export const sideProjects: WorkItem[] = [
     tagline: "Time tracking built straight into your ClickUp workflow",
     description:
       "ClickUp Track is a Chrome extension that boosts productivity by integrating time tracking directly into ClickUp, so you can start, stop and review time without leaving the task you're on.",
-    tech: ["Chrome extension", "JavaScript", "Open source"],
+    tech: ["Chrome extension", "JS/TS", "Open source"],
     highlights: [
       "Start and stop timers from any task",
       "Review tracked time at a glance",
@@ -230,6 +276,131 @@ export const sideProjects: WorkItem[] = [
     linkLabel: "Chrome Web Store",
   }),
   sideProject({
+    slug: "refresh-rate-switcher",
+    title: "Refresh Rate Switcher",
+    category: "Desktop app",
+    launched: "2026-02",
+    tagline: "Change your monitor's refresh rate in one click",
+    description:
+      "An open-source, lightweight Windows desktop app for quickly changing your monitor's refresh rate.",
+    tech: ["Desktop app", "Windows", "Open source"],
+    highlights: ["Switch refresh rate from the tray", "Lightweight, no bloat", "Open source on GitHub"],
+    shots: ["refresh-rate-switcher.webp"],
+    size: [1280, 720],
+    accent: "gray",
+    repoUrl: "https://github.com/DanRotaru/refresh-rate-switcher",
+    linkLabel: "View on GitHub",
+  }),
+  sideProject({
+    slug: "claude-usage-tray",
+    title: "Claude Usage Tray",
+    category: "Desktop app",
+    launched: "2026-03",
+    tagline: "Your Claude usage at a glance, right in the system tray",
+    description:
+      "A lightweight Windows system tray app that shows your Claude usage at a glance: the current 5-hour session usage on the tray icon, and session and weekly usage with time until reset on hover.",
+    tech: ["Desktop app", "Windows", "C#", "Open source"],
+    highlights: [
+      "Session usage as a percentage on the tray icon",
+      "Session and weekly usage with reset times on hover",
+      "6 colour themes and a configurable refresh interval",
+      "Signs in automatically with your Claude Code credentials",
+    ],
+    shots: ["claude-usage-tray.webp"],
+    size: [1600, 900],
+    accent: "gray",
+    repoUrl: "https://github.com/DanRotaru/ClaudeUsageTray",
+    linkLabel: "View on GitHub",
+  }),
+  sideProject({
+    slug: "explorer-command-bar",
+    title: "Explorer Command Bar",
+    category: "Windhawk mod",
+    launched: "2026-07",
+    tagline: "Your own buttons and menus in the File Explorer command bar",
+    description:
+      "A Windhawk mod that customizes the Windows 11 File Explorer command bar: add your own buttons and dropdown menus, a shell context-menu button and New+, and hide or reorder the built-in buttons.",
+    tech: ["Windhawk mod", "Windows", "C++", "Open source"],
+    highlights: [
+      "Custom buttons, dropdown menus and submenus",
+      "Shell context-menu button and PowerToys New+",
+      "Hide or reorder the built-in buttons",
+      "Windows 11 style settings window",
+    ],
+    shots: ["main.gif"],
+    size: [1000, 810],
+    accent: "blue",
+    liveUrl: `${windhawkMods}/explorer-command-bar`,
+    repoUrl: `${windhawkRepo}/explorer-command-bar`,
+    linkLabel: "View on Windhawk",
+  }),
+  sideProject({
+    slug: "chrome-context-menu-items",
+    title: "Chrome Context Menu Items",
+    category: "Windhawk mod",
+    launched: "2026-09",
+    tagline: "Hide, add, group and reorder Chrome's context menu items",
+    description:
+      "A Windhawk mod that cleans up and restyles Google Chrome's menus: hide the built-in entries you never use, add your own commands, group extension entries into one submenu, and tweak tabs and extension buttons.",
+    tech: ["Windhawk mod", "Windows", "C++", "Open source"],
+    highlights: [
+      "Hide built-in items, or any item by label",
+      "Custom commands with {url}, {selection} and more",
+      "Group extension entries into one submenu",
+      "Restyle menus, tabs and extension buttons",
+    ],
+    shots: ["main.gif", "hide-items.gif", "group-extensions.gif"],
+    size: [1280, 864],
+    accent: "purple",
+    liveUrl: `${windhawkMods}/chrome-context-menu-items`,
+    repoUrl: `${windhawkRepo}/chrome-context-menu-items`,
+    linkLabel: "View on Windhawk",
+  }),
+  sideProject({
+    slug: "start-menu-groups",
+    title: "Start Menu Groups",
+    category: "Windhawk mod",
+    launched: "2026-11",
+    tagline: "Your own app groups in the Windows 11 Start menu",
+    description:
+      "A Windhawk mod that replaces the Windows 11 Start menu \"Category\" view with your own groups, apps and layout, in Start's own look: resizable tiles, folders, drag & drop rearranging and a visual settings window.",
+    tech: ["Windhawk mod", "Windows", "C++", "Open source"],
+    highlights: [
+      "Your own groups of apps, programs and websites",
+      "Resizable tiles, folders and an overflow cluster",
+      "Drag & drop right in Start",
+      "Visual settings window with import / export",
+    ],
+    shots: ["start-menu.gif"],
+    size: [920, 1008],
+    accent: "pink",
+    liveUrl: `${windhawkMods}/start-menu-groups`,
+    repoUrl: `${windhawkRepo}/start-menu-groups`,
+    linkLabel: "View on Windhawk",
+  }),
+  sideProject({
+    slug: "explorer-default-folder",
+    title: "Explorer Default Folder",
+    category: "Windhawk mod",
+    launched: "2026-11",
+    tagline: "Open File Explorer in the folder you actually use",
+    description:
+      "A Windhawk mod that opens new File Explorer windows and tabs in a folder of your choice instead of This PC or Home.",
+    tech: ["Windhawk mod", "Windows", "C++", "Open source"],
+    highlights: [
+      "Any folder, environment variable or shell: path",
+      "New windows, new tabs, or both",
+      "Optionally reopen the last closed folder",
+      "Event-driven: costs nothing while idle",
+    ],
+    shots: ["explorer-default-folder.svg"],
+    size: [1600, 900],
+    accent: "gray",
+    liveUrl: `${windhawkMods}/explorer-default-folder`,
+    repoUrl: `${windhawkRepo}/explorer-default-folder`,
+    linkLabel: "View on Windhawk",
+  }),
+  sideProject({
     slug: "json-code-viewer",
     title: "JSON & Code Viewer",
     category: "Chrome extension",
@@ -237,7 +408,7 @@ export const sideProjects: WorkItem[] = [
     tagline: "A beautiful code editor for raw JSON, CSS and JavaScript",
     description:
       "JSON & Code Viewer replaces the browser's plain-text view of JSON, CSS and JavaScript files with a beautifully styled code editor: syntax highlighting, folding, themes and options.",
-    tech: ["Chrome extension", "JavaScript"],
+    tech: ["Chrome extension", "JS/TS"],
     highlights: [
       "Pretty-prints JSON, CSS and JavaScript",
       "Syntax highlighting and code folding",
@@ -257,7 +428,7 @@ export const sideProjects: WorkItem[] = [
     launched: "2022-06",
     tagline: "Encode any SVG for CSS, HTML, inline tags or <img>",
     description: "The simple way to get an SVG encoded for CSS backgrounds, HTML, an inline tag, an <img> source and so on.",
-    tech: ["Web tool", "JavaScript", "SVG", "CSS", "Open source"],
+    tech: ["Web tool", "JS/TS", "Open source"],
     highlights: ["Encode for CSS url()", "Ready-to-paste HTML and <img> snippets", "Runs in the browser"],
     shots: ["svgtools.webp"],
     size: [1600, 910],
@@ -267,6 +438,49 @@ export const sideProjects: WorkItem[] = [
     linkLabel: "Open the tool",
   }),
   sideProject({
+    slug: "speedtest",
+    title: "SpeedTest",
+    category: "Web tool",
+    launched: "2023-04",
+    tagline: "A clean internet speed test, without ads",
+    description:
+      "A simple internet speed test page: check your download, upload, ping and jitter in one click, without ads, pop-ups or clutter. Powered by Ookla's Speedtest.",
+    tech: ["Web tool", "Open source"],
+    highlights: [
+      "Download, upload, ping and jitter",
+      "No ads, pop-ups or clutter",
+      "Installable, dark-themed page",
+      "Powered by Ookla's Speedtest",
+    ],
+    shots: ["speedtest.webp", "speedtest2.webp", "speedtest3.webp"],
+    size: [1280, 720],
+    accent: "blue",
+    liveUrl: "https://dan13.me/speedtest/",
+    repoUrl: "https://github.com/DanRotaru/speedtest",
+    linkLabel: "Run a test",
+  }),
+  sideProject({
+    slug: "origin",
+    title: "Origin",
+    category: "Web tool",
+    launched: "2026-03",
+    tagline: "More than a no-CORS proxy server",
+    description:
+      "A no-CORS proxy server: put any URL after https://origin.dan13.me/ and fetch it from the browser. Supports every HTTP method with headers and body, your own proxy, and response modes that return just the links, meta tags, headings, images and more.",
+    tech: ["Web tool"],
+    highlights: [
+      "Fetch any URL from the browser, no CORS errors",
+      "GET, POST, PUT, DELETE, PATCH and HEAD with body",
+      "Return content, headers, status, links, meta or images",
+      "Route requests through your own proxy",
+    ],
+    shots: ["origin.webp"],
+    size: [1600, 900],
+    accent: "purple",
+    liveUrl: "https://origin.dan13.me/",
+    linkLabel: "Open the docs",
+  }),
+  sideProject({
     slug: "freezeit",
     title: "FreezeIt",
     category: "Chrome extension",
@@ -274,7 +488,7 @@ export const sideProjects: WorkItem[] = [
     tagline: "Freeze inactive tabs in one click and save memory",
     description:
       "FreezeIt is a Chrome extension that freezes inactive Chrome tabs in one click to save memory, with smart exclusions and full control.",
-    tech: ["Chrome extension", "JavaScript", "Open source"],
+    tech: ["Chrome extension", "JS/TS", "Open source"],
     highlights: ["One-click tab freezing", "Smart exclusions for tabs you need", "Less memory, faster browser"],
     shots: ["freezeit.webp"],
     size: [1280, 800],
@@ -289,7 +503,7 @@ export const sideProjects: WorkItem[] = [
     launched: "2022-12",
     tagline: "Get a colour's name from its HEX code",
     description: "Paste a HEX code, get a human name for the colour. Don't waste time naming colours.",
-    tech: ["Web tool", "JavaScript", "Open source"],
+    tech: ["Web tool", "JS/TS", "Open source"],
     highlights: ["HEX to nearest named colour", "Handy for design tokens and variables", "Instant, no sign-up"],
     shots: ["colorname.webp"],
     size: [1600, 856],
@@ -305,7 +519,7 @@ export const sideProjects: WorkItem[] = [
     tagline: "Turn black into any colour with a CSS filter",
     description:
       "A CSS filter generator that converts black into any target HEX colour, handy for recolouring icons and SVGs you can't edit.",
-    tech: ["Web tool", "JavaScript", "CSS", "Open source"],
+    tech: ["Web tool", "JS/TS", "Open source"],
     highlights: ["Black to any HEX colour", "Copy-ready filter value", "Great for icons and images"],
     shots: ["cssfilter.webp"],
     size: [1600, 855],
@@ -315,29 +529,13 @@ export const sideProjects: WorkItem[] = [
     linkLabel: "Open the tool",
   }),
   sideProject({
-    slug: "refresh-rate-switcher",
-    title: "Refresh Rate Switcher",
-    category: "Desktop app",
-    launched: "2026-02",
-    tagline: "Change your monitor's refresh rate in one click",
-    description:
-      "An open-source, lightweight Windows desktop app for quickly changing your monitor's refresh rate.",
-    tech: ["Desktop app", "Windows", "Open source"],
-    highlights: ["Switch refresh rate from the tray", "Lightweight, no bloat", "Open source on GitHub"],
-    shots: ["refresh-rate-switcher.webp"],
-    size: [1280, 720],
-    accent: "gray",
-    repoUrl: "https://github.com/DanRotaru/refresh-rate-switcher",
-    linkLabel: "View on GitHub",
-  }),
-  sideProject({
     slug: "storage-js",
     title: "Storage.js",
     category: "Library",
     launched: "2020-08",
     tagline: "A lightweight wrapper around the LocalStorage API",
     description: "Storage.js is a lightweight JavaScript library for working with the LocalStorage API.",
-    tech: ["Library", "JavaScript", "Open source"],
+    tech: ["JS/TS", "Open source"],
     highlights: ["Tiny, dependency-free", "Simple get / set / remove API", "Open source on GitHub"],
     shots: ["storage-js.svg"],
     size: [1920, 1080],
@@ -349,7 +547,6 @@ export const sideProjects: WorkItem[] = [
 
 /** Icon (id in /static/icons/sprite.svg) shown on a tag chip, where one exists. */
 export const tagIcons: Record<string, { icon: string; invert?: boolean }> = {
-  CSS: { icon: "css" },
   "Open source": { icon: "github", invert: true },
 };
 

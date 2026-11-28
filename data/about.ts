@@ -22,13 +22,6 @@ export type AboutSocial = {
   icon: "linkedin" | "github";
 };
 
-type AboutPhoto = {
-  src: string;
-  alt: string;
-  /** Handwritten caption under the polaroid. */
-  caption: string;
-};
-
 export const aboutIntro = {
   eyebrow: "More About Me",
   title: "I'm DanRotaru, a Full-Stack",
@@ -70,12 +63,6 @@ export const aboutIntro = {
     { label: "LinkedIn", href: "https://linkedin.com/in/dan-rotaru", icon: "linkedin" },
     { label: "GitHub", href: "https://github.com/DanRotaru", icon: "github" },
   ] satisfies AboutSocial[],
-  /** Rotating polaroid stack. The second photo starts in front. */
-  photos: [
-    { src: "/static/images/dan-rotaru-avatar.jpg", alt: "Coding image", caption: "I Code" },
-    { src: "/static/images/travel.webp", alt: "Travel image", caption: "I Travel" },
-    { src: "/static/images/gym.webp", alt: "GYM image", caption: "I Lift" },
-  ] satisfies AboutPhoto[],
 };
 
 /** "How I build things" principles (below the intro on /about). Icons are keys of the icon map in AboutPrinciples.vue. */

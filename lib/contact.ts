@@ -1,8 +1,8 @@
 // Contact form submission for the static site.
 //
-// If NUXT_PUBLIC_CONTACT_ENDPOINT is set (runtimeConfig.public.contactEndpoint) (e.g. a Formspree form URL such as
-// https://formspree.io/f/xxxxxxx), the message is POSTed there as JSON.
-// Otherwise the visitor's mail app opens with the fields pre-filled.
+// The message is POSTed to runtimeConfig.public.contactEndpoint (a Make.com webhook by default,
+// overridable via NUXT_PUBLIC_CONTACT_ENDPOINT). If it's empty, the visitor's mail app opens
+// with the fields pre-filled.
 
 import { useRuntimeConfig } from "#imports";
 
@@ -45,18 +45,20 @@ export async function submitContact(data: ContactMessage): Promise<ContactResult
   }
 
   try {
+    // Make.com webhook: form-urlencoded body, replies with the text "Accepted" on success.
+    const params = new URLSearchParams({
+      Name: data.name.trim(),
+      Message: data.message.trim(),
+      Subject: data.subject.trim(),
+      Email: data.email.trim(),
+    });
     const response = await fetch(ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        name: data.name.trim(),
-        email: data.email.trim(),
-        subject: data.subject.trim(),
-        message: data.message.trim(),
-        _replyto: data.email.trim(),
-      }),
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: params.toString(),
     });
-    if (!response.ok) {
+    const text = response.ok ? (await response.text()).trim() : "";
+    if (text !== "Accepted") {
       return { ok: false, error: "Couldn't send your message. Please try again or email me directly." };
     }
     return { ok: true, via: "endpoint" };

@@ -39,7 +39,10 @@ onBeforeUnmount(() => window.clearTimeout(timer));
 
     <ul class="support-methods__grid">
       <li v-for="method in methods" :key="method.id" class="support-methods__card" :data-method="method.id">
-        <h3 class="support-methods__name">{{ method.title }}</h3>
+        <h3 class="support-methods__name">
+          <IconBitcoinLogo v-if="method.id === 'crypto'" class="support-methods__name-icon" aria-hidden="true" />
+          {{ method.title }}
+        </h3>
         <p class="support-methods__desc">{{ method.description }}</p>
 
         <div v-if="method.fields.length" class="support-methods__fields">
@@ -89,9 +92,25 @@ onBeforeUnmount(() => window.clearTimeout(timer));
           <img class="support-methods__pay-logo" :src="method.link.logo" alt="" aria-hidden="true" />
           <IconArrowUpRightSmall class="support-methods__icon" />
         </a>
+        <div v-else-if="method.link?.brand === 'wise'" class="support-methods__actions">
+          <a class="support-methods__wise-button" :href="method.link.href" target="_blank" rel="noopener noreferrer">
+            {{ method.link.label }} <IconArrowUpRightSmall class="support-methods__icon" />
+          </a>
+          <a
+            v-if="method.invite"
+            class="support-methods__wise-invite"
+            :href="method.invite.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="method.invite.label"
+            :title="method.invite.label"
+          >
+            <IconUsersInvite class="support-methods__invite-icon" aria-hidden="true" />
+          </a>
+        </div>
         <a
-          v-else-if="method.link?.brand === 'wise'"
-          class="support-methods__wise-button"
+          v-else-if="method.link?.brand === 'binance'"
+          class="support-methods__binance-button"
           :href="method.link.href"
           target="_blank"
           rel="noopener noreferrer"
@@ -166,9 +185,18 @@ onBeforeUnmount(() => window.clearTimeout(timer));
   }
 
   &__name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-size: 16px;
     font-weight: 600;
     color: var(--color-foreground);
+  }
+
+  &__name-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
   }
 
   &__desc {
@@ -302,14 +330,17 @@ onBeforeUnmount(() => window.clearTimeout(timer));
 
   // Arrow nudges up-right on hover of the branded pay buttons.
   &__pay-button &__icon,
-  &__wise-button &__icon {
+  &__wise-button &__icon,
+  &__binance-button &__icon {
     transition: transform var(--duration-default) var(--ease-default);
   }
 
   &__pay-button:hover &__icon,
   &__wise-button:hover &__icon,
+  &__binance-button:hover &__icon,
   &__pay-button:focus-visible &__icon,
-  &__wise-button:focus-visible &__icon {
+  &__wise-button:focus-visible &__icon,
+  &__binance-button:focus-visible &__icon {
     transform: translate(2px, -2px);
   }
 
@@ -334,6 +365,61 @@ onBeforeUnmount(() => window.clearTimeout(timer));
     }
 
     @include focus-ring;
+  }
+
+  // Binance brand colours: yellow pill with near-black text.
+  &__binance-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #202630;
+    text-decoration: none;
+    background-color: #fcd535;
+    border-radius: 9999px;
+    transition: background-color var(--duration-default) var(--ease-default);
+
+    @include hover {
+      background-color: #f0b90b;
+    }
+
+    @include focus-ring;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  // Round icon-only Wise referral button, same brand green as the pay pill.
+  &__wise-invite {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    color: #163300;
+    background-color: #9fe870;
+    border-radius: 9999px;
+    transition: background-color var(--duration-default) var(--ease-default);
+
+    @include hover {
+      background-color: #80e142;
+    }
+
+    @include focus-ring;
+  }
+
+  &__invite-icon {
+    width: 20px;
+    height: 20px;
   }
 
   &__link {

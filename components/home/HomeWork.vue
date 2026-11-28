@@ -69,7 +69,8 @@ const vars = (index: number) => ({ "--i": index, "--row": index + 1 });
                   <h3 class="home-work__project-title">{{ project.title }}</h3>
                 </NuxtLink>
                 <p class="home-work__category" data-part="category">
-                  {{ project.category
+                  <ProjectAnchorLink :slug="project.slug" :title="project.title" class="home-work__anchor" />{{
+                    project.category
                   }}<template v-if="project.launched"
                     ><span aria-hidden="true" class="home-work__sep">·</span
                     ><time :datetime="project.launched">{{ formatLaunched(project.launched) }}</time></template
@@ -87,7 +88,7 @@ const vars = (index: number) => ({ "--i": index, "--row": index + 1 });
               :data-card="project.slug"
               :style="vars(index)"
             >
-              <HomeWorkCard :project="project" :config="config" :href="mainHref(project)" :external="external" :preview="external" />
+              <HomeWorkCard :project="project" :config="config" :href="mainHref(project)" :external="external" :preview="external" :expandable="external" />
             </div>
 
             <div
@@ -291,6 +292,12 @@ const vars = (index: number) => ({ "--i": index, "--row": index + 1 });
     width: fit-content;
   }
 
+  // "#" link in front of the category (pulled tight against it).
+  &__anchor {
+    margin-right: -13px;
+    margin-left: -4px;
+  }
+
   &__project-title {
     font-family: var(--font-instrument-serif);
     font-size: 30px;
@@ -349,6 +356,7 @@ const vars = (index: number) => ({ "--i": index, "--row": index + 1 });
   // ---------------------------------------------------------------------------
   &__card {
     order: calc(var(--i) * 4 + 1);
+    scroll-margin-top: 96px;
     padding: 8px;
     @include hatch;
 

@@ -184,7 +184,9 @@ const { headline, avatar, cta, socials } = homeHero;
     animation: hero-title-settle 1.6s cubic-bezier(0.5, 1, 0.89, 1) backwards;
 
     @include mq(lg) {
-      --title-size: clamp(44.8px, 5vw, 88px);
+      // Max is 72px, not 88px: the container stops widening at --container-max (~1456px
+      // viewport, where 5vw ≈ 72px), so a bigger font no longer fits two lines and wraps to three.
+      --title-size: clamp(44.8px, 5vw, 72px);
       line-height: 1.06;
       transform-origin: left center;
     }

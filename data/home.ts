@@ -48,7 +48,7 @@ export type HeroNavCard = {
 };
 
 /** Hand-picked projects for the "Featured projects" card, in display order (slugs from data/projects.ts). */
-const featuredSlugs = ["eihai", "cepret", "movie-shuffle", "quickcconverter", "freezeit"];
+const featuredSlugs = ["eihai", "cepret", "movie-shuffle", "quickcconverter", "route-distance"];
 const featuredProjects = featuredSlugs.flatMap((slug) => {
   const item = latestProjects.find(({ project }) => project.slug === slug);
   return item ? [{ label: item.project.title, href: `/projects#project-${slug}` }] : [];

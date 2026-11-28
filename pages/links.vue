@@ -24,5 +24,11 @@ usePageMeta({
         <LinksConnectGrid :tiles="linksConnect" />
       </ContentFrame>
     </section>
+    <section aria-label="Brand">
+      <LinksBand title="Brand" />
+      <ContentFrame as="div">
+        <LinksBrandGrid />
+      </ContentFrame>
+    </section>
   </nav>
 </template>

@@ -118,8 +118,9 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      // Optional form endpoint (e.g. Formspree) for the contact form: NUXT_PUBLIC_CONTACT_ENDPOINT.
-      contactEndpoint: "",
+      // Make.com webhook for the contact form; override with NUXT_PUBLIC_CONTACT_ENDPOINT.
+      // Set to "" to fall back to a pre-filled mailto: link.
+      contactEndpoint: "https://hook.eu1.make.com/0o6m7z8fjwgai4u9orrg5ayy8cnvpn6i",
     },
   },
 

@@ -3,7 +3,7 @@
 import { linksSite } from "@/data/links";
 import { formatPostDate, posts } from "@/data/posts";
 import { latestProjects } from "@/data/projects";
-import { toolCount } from "@/data/toolbox";
+import { toolbox as toolboxApps } from "@/data/toolbox";
 
 type SiteCard = {
   href: string;
@@ -12,7 +12,7 @@ type SiteCard = {
   kicker: string;
   text: string;
   /** Which media block the card renders (the React version passed a ReactNode). */
-  media: "about" | "image" | "image-top" | "device";
+  media: "about" | "image" | "image-top" | "apps";
   image?: string;
 };
 
@@ -22,6 +22,8 @@ const FILL_STYLE = { position: "absolute", inset: "0", width: "100%", height: "1
 const { about, projects: projectsCard, blog, toolbox } = linksSite;
 const featured = (latestProjects.find(({ project }) => project.slug === projectsCard.featuredSlug) ?? latestProjects[0]!).project;
 const latest = posts[0]!;
+/** Logos shown in the toolbox card's mosaic (4 x 2). */
+const apps = toolboxApps.slice(0, 8);
 
 const cards: SiteCard[] = [
   { ...about, media: "about" },
@@ -43,7 +45,12 @@ const cards: SiteCard[] = [
     media: "image",
     image: latest.cover,
   },
-  { ...toolbox, eyebrow: `${toolCount} tools`, media: "device", image: toolbox.image },
+  {
+    ...toolbox,
+    eyebrow: `${toolboxApps.length} apps`,
+    text: toolboxApps.slice(0, 3).map((app) => app.name).join(", "),
+    media: "apps",
+  },
 ];
 </script>
 
@@ -58,16 +65,13 @@ const cards: SiteCard[] = [
             <IconCompassDuotone class="links-site-grid__logo" />
           </span>
         </template>
-        <template v-else-if="card.media === 'device'">
+        <template v-else-if="card.media === 'apps'">
           <span class="links-site-grid__hatch" />
-          <img
-            class="links-site-grid__device"
-            :src="card.image"
-            alt=""
-            :style="FILL_STYLE"
-            loading="lazy"
-            decoding="async"
-          />
+          <span class="links-site-grid__apps">
+            <span v-for="app in apps" :key="app.name" class="links-site-grid__app">
+              <img :src="app.logo" alt="" width="40" height="40" loading="lazy" decoding="async" />
+            </span>
+          </span>
         </template>
         <img
           v-else
@@ -235,16 +239,53 @@ $spring: cubic-bezier(0.34, 1.4, 0.64, 1);
     @include hatch;
   }
 
-  &__device {
-    padding: 12px;
-    object-fit: contain;
-    filter: drop-shadow(0 14px 14px #00000059);
+  // Toolbox: a mosaic of app logos.
+  &__apps {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    place-content: center;
+    gap: 6px;
+
+    @include mq(sm) {
+      gap: 10px;
+    }
+  }
+
+  &__app {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid color-mix(in oklab, var(--color-foreground) 8%, transparent);
+    background-color: var(--color-canvas);
+    box-shadow: 0 4px 10px #0000001f;
     transition: translate 0.3s var(--ease-out-quint);
 
+    @include mq(sm) {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-xl);
+    }
+
+    img {
+      width: 70%;
+      height: 70%;
+      object-fit: contain;
+    }
+
     @include parent-hover(".links-site-grid__card") {
-      translate: 0 -6px;
+      translate: 0 -4px;
       transition-duration: 0.5s;
       transition-timing-function: $spring;
+
+      @for $i from 1 through 8 {
+        &:nth-child(#{$i}) {
+          transition-delay: #{($i - 1) * 25}ms;
+        }
+      }
     }
   }
 

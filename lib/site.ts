@@ -5,7 +5,7 @@ export const site = {
   shortName: "Dan",
   title: "Dan Rotaru – a full-stack web developer with a creative edge",
   description:
-    "AI full-stack engineer building production web apps end to end, from polished interfaces to LLM features. Remote from Chisinau, Moldova, 3+ years shipping.",
+    "AI full-stack engineer building production web apps end to end, from polished interfaces to LLM features. Remote from Chisinau, Moldova.",
   url: "https://dan13.me",
   locale: "en_US",
   email: "hello@dan13.me",

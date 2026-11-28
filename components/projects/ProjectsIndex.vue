@@ -22,6 +22,7 @@ const props = defineProps<{
 }>();
 
 const activeTag = ref<string | null>(null);
+const sortOrder = ref<"featured" | "newest">("featured");
 
 const tagCounts = computed(() => {
   const counts: Record<string, number> = {};
@@ -29,11 +30,16 @@ const tagCounts = computed(() => {
   return counts;
 });
 
-const visible = computed(() =>
-  props.projects && activeTag.value
+const visible = computed(() => {
+  if (!props.projects) return undefined;
+  const filtered = activeTag.value
     ? props.projects.filter(({ project }) => project.tech.includes(activeTag.value!))
-    : props.projects,
-);
+    : props.projects;
+  // "Newest": by launch month, newest first (stable, so ties keep the featured order).
+  return sortOrder.value === "newest"
+    ? [...filtered].sort((a, b) => (b.project.launched ?? "").localeCompare(a.project.launched ?? ""))
+    : filtered;
+});
 </script>
 
 <template>
@@ -60,13 +66,14 @@ const visible = computed(() =>
             :counts="tagCounts"
             :total="projects?.length"
           />
+          <ProjectSort v-model="sortOrder" class="projects-index__sort" />
           <span aria-hidden="true" class="rail-node rail-node--bottom-left" />
           <span aria-hidden="true" class="rail-node rail-node--bottom-right" />
         </div>
       </div>
     </section>
-    <!-- Re-mounted per tag so the side ruler re-reads the visible cards. -->
-    <HomeWork :key="activeTag ?? 'all'" :intro="false" :projects="visible" :external="external" />
+    <!-- Re-mounted per tag / sort order so the side ruler re-reads the visible cards. -->
+    <HomeWork :key="`${activeTag ?? 'all'}-${sortOrder}`" :intro="false" :projects="visible" :external="external" />
   </div>
 </template>
 
@@ -89,11 +96,18 @@ const visible = computed(() =>
   }
 
   &__filter {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     padding: 24px 20px;
 
     @include mq(md) {
       padding-inline: 40px;
     }
+  }
+
+  &__sort {
+    align-self: flex-start;
   }
 }
 </style>

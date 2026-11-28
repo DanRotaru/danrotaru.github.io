@@ -138,9 +138,16 @@ onBeforeUnmount(() => {
             animate="visible"
             exit="exit"
           >
-            <NuxtLink to="/" class="mobile-menu__brand" @click="setOpen(false)"
-              >DanRotaru</NuxtLink
-            >
+            <NuxtLink to="/" class="mobile-menu__brand" @click="setOpen(false)">
+              <img
+                src="/static/favicon/favicon.svg"
+                alt=""
+                width="28"
+                height="28"
+                class="mobile-menu__brand-logo"
+              />
+              DanRotaru
+            </NuxtLink>
           </motion.div>
         </AnimatePresence>
 
@@ -251,7 +258,9 @@ onBeforeUnmount(() => {
   }
 
   &__brand {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     padding: 2px 6px;
     border-radius: 999px;
     font-size: 18px;
@@ -264,6 +273,13 @@ onBeforeUnmount(() => {
     @include dark {
       color: color-mix(in oklab, #fff 70%, transparent);
     }
+  }
+
+  &__brand-logo {
+    margin-left: -4px;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
   }
 
   &__hint {

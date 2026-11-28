@@ -2,7 +2,7 @@
 usePageMeta({
   title: "About | Journey, Code & Life - Dan Rotaru",
   description:
-    "AI full-stack engineer with 3+ years shipping web apps, from the interface to LLM pipelines. My journey, my code and life beyond it.",
+    "AI full-stack engineer shipping web apps, from the interface to LLM pipelines. My journey, my code and life beyond it.",
   path: "/about",
 });
 </script>

@@ -15,6 +15,8 @@ const props = defineProps<{
   external?: boolean;
   /** Static preview: no link, no lift on hover; slides are dragged instead of clicked through. */
   preview?: boolean;
+  /** Show the expand button that opens the screenshots fullscreen. */
+  expandable?: boolean;
 }>();
 
 const NuxtLink = resolveComponent("NuxtLink");
@@ -146,6 +148,17 @@ onBeforeUnmount(() => {
   slideObserver?.disconnect();
 });
 
+// --- Fullscreen viewer (opens on the slide in view; focus returns to the button on close).
+const viewerOpen = ref(false);
+const expandButton = ref<HTMLButtonElement | null>(null);
+/** The card's bezel, which the viewer morphs out of and back into. */
+const bezel = computed<HTMLElement | null>(() =>
+  viewerOpen.value ? (root.value?.querySelector<HTMLElement>(".home-work-card__link") ?? null) : null,
+);
+watch(viewerOpen, (value) => {
+  if (!value) nextTick(() => expandButton.value?.focus({ preventScroll: true }));
+});
+
 const shotClass = (item: PlacedShot) => [
   "home-work-card__shot",
   { "home-work-card__shot--framed": item.framed },
@@ -156,7 +169,7 @@ const shotClass = (item: PlacedShot) => [
 <template>
   <div
     ref="root"
-    :class="['home-work-card', { 'home-work-card--preview': preview }]"
+    :class="['home-work-card', { 'home-work-card--preview': preview, 'home-work-card--expanded': viewerOpen }]"
     @mouseenter="hovered = true"
     @mouseleave="hovered = false"
   >
@@ -249,6 +262,27 @@ const shotClass = (item: PlacedShot) => [
         </div>
       </div>
     </component>
+    <button
+      v-if="expandable && shots.length"
+      ref="expandButton"
+      type="button"
+      class="home-work-card__expand"
+      aria-haspopup="dialog"
+      :aria-label="`View ${project.title} fullscreen`"
+      title="Fullscreen"
+      @click="viewerOpen = true"
+    >
+      <IconExpandDiagonal class="home-work-card__expand-icon" aria-hidden="true" />
+    </button>
+    <HomeWorkViewer
+      v-if="expandable"
+      v-model:open="viewerOpen"
+      :title="project.title"
+      :shots="shots"
+      :gradient="config.gradient"
+      :start="isSlides ? slide : 0"
+      :origin="bezel"
+    />
     <div v-if="isSlides" class="home-work-card__pager">
       <button
         v-for="shot in shots"
@@ -653,6 +687,84 @@ $ease-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
         }
       }
     }
+  }
+
+  // While the viewer is open the card has "lifted" into it.
+  &--expanded {
+    .home-work-card__link,
+    .home-work-card__pager,
+    .home-work-card__expand {
+      visibility: hidden;
+    }
+  }
+
+  // Expand button: bare icon in the bottom-right corner of the card.
+  &__expand {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 25;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 8px;
+    opacity: 0.85;
+    filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.55));
+    transition:
+      opacity var(--duration-default) var(--ease-default),
+      scale var(--duration-default) var(--ease-default);
+    @include focus-ring;
+
+    // Larger tap target on touch screens.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+    }
+
+    @include mq(md) {
+      right: 20px;
+      bottom: 20px;
+    }
+
+    @include mq(lg) {
+      right: 14px;
+      bottom: 14px;
+    }
+
+    // Desktop (lg+ with a mouse / trackpad): hidden until the card is hovered
+    // (or the button is keyboard-focused). Always visible on mobile / touch.
+    @include mq(lg) {
+      @media (hover: hover) {
+        opacity: 0;
+
+        &:focus-visible {
+          opacity: 0.85;
+        }
+      }
+    }
+
+    @include parent-hover(".home-work-card") {
+      opacity: 0.85;
+
+      &:hover {
+        opacity: 1;
+        scale: 1.1;
+      }
+    }
+
+    &:active {
+      scale: 0.94;
+    }
+  }
+
+  &__expand-icon {
+    width: 16px;
+    height: 16px;
   }
 
   &__pager {

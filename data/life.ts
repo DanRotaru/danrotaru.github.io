@@ -47,7 +47,7 @@ export const lifeIntro = {
 
 export const lifeFacts: LifeFact[] = [
   { emoji: "📍", label: "Home base", value: "Chișinău, Moldova", note: "Currently building at Lislex" },
-  { emoji: "💻", label: "Shipping since", value: "3+ years", note: "Full-stack, from UI polish to LLM pipelines" },
+  { emoji: "💻", label: "Coding since", value: "2014", note: "A hobby first, then a career" },
   { emoji: "🚴", label: "Cycling", value: "116 km longest ride", note: "And faster than the car every rush hour" },
   { emoji: "🏃", label: "Running", value: "Out for a run", note: "Saturday mornings are for long runs" },
   { emoji: "🎧", label: "Soundtrack", value: "Martin Garrix", note: "EDM and progressive house on repeat" },

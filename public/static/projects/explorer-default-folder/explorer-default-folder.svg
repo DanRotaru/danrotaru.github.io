@@ -1,0 +1,55 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Illustration: a new File Explorer tab opening straight in D:\Documents instead of Home. -->
+  <rect width="1600" height="900" fill="#202020"/>
+  <!-- Tab strip -->
+  <rect width="1600" height="64" fill="#1a1a1a"/>
+  <path d="M24 64V24a12 12 0 0 1 12-12h300a12 12 0 0 1 12 12v40z" fill="#2b2b2b"/>
+  <path d="M52 28h22l6 6h26v20H52z" fill="#f8c840"/>
+  <text x="122" y="47" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="20">Documents</text>
+  <path d="M308 32l12 12M320 32l-12 12" stroke="#c8c8c8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M368 38v24M356 50h24" stroke="#c8c8c8" stroke-width="2" stroke-linecap="round"/>
+  <!-- Address bar -->
+  <rect y="64" width="1600" height="72" fill="#2b2b2b"/>
+  <path d="M44 100h24M44 100l10-10M44 100l10 10" stroke="#8a8a8a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M124 100h-24M124 100l-10-10M124 100l-10 10" stroke="#5a5a5a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M156 100v-14M156 86l-8 8M156 86l8 8" stroke="#8a8a8a" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="192" y="80" width="980" height="40" rx="6" fill="#1f1f1f" stroke="#3c3c3c"/>
+  <path d="M212 92h16l4 4h14v14h-34z" fill="#f8c840"/>
+  <text x="264" y="107" fill="#e6e6e6" font-family="Segoe UI, Arial, sans-serif" font-size="19">Local Disk (D:)   ›   Documents</text>
+  <rect x="1188" y="80" width="384" height="40" rx="6" fill="#1f1f1f" stroke="#3c3c3c"/>
+  <text x="1210" y="107" fill="#8a8a8a" font-family="Segoe UI, Arial, sans-serif" font-size="19">Search Documents</text>
+  <!-- Command bar -->
+  <rect y="136" width="1600" height="60" fill="#272727"/>
+  <rect x="24" y="148" width="104" height="36" rx="6" fill="#323232"/>
+  <text x="52" y="172" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="18">New</text>
+  <g fill="#4a4a4a"><rect x="152" y="158" width="18" height="18" rx="3"/><rect x="196" y="158" width="18" height="18" rx="3"/><rect x="240" y="158" width="18" height="18" rx="3"/><rect x="284" y="158" width="18" height="18" rx="3"/></g>
+  <!-- Sidebar -->
+  <rect y="196" width="300" height="704" fill="#202020"/>
+  <path d="M300 196v704" stroke="#333"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#bdbdbd">
+    <text x="72" y="248">Home</text>
+    <text x="72" y="298">Desktop</text>
+    <text x="72" y="348">Downloads</text>
+    <rect x="12" y="372" width="276" height="44" rx="6" fill="#383838"/>
+    <rect x="12" y="382" width="4" height="24" rx="2" fill="#4cc2ff"/>
+    <text x="72" y="400" fill="#ffffff">Documents</text>
+    <text x="72" y="448">Pictures</text>
+    <text x="72" y="498">This PC</text>
+  </g>
+  <g fill="#f8c840"><path d="M36 284h12l3 3h11v12H36z"/><path d="M36 334h12l3 3h11v12H36z"/><path d="M36 386h12l3 3h11v12H36z"/><path d="M36 434h12l3 3h11v12H36z"/></g>
+  <path d="M38 236l11-9 11 9v13H38z" fill="#7a7a7a"/>
+  <rect x="36" y="484" width="26" height="16" rx="2" fill="#4cc2ff"/>
+  <!-- Folder grid -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#e6e6e6" text-anchor="middle">
+    <g transform="translate(372 240)"><path d="M0 16a8 8 0 0 1 8-8h48l14 14h82a8 8 0 0 1 8 8v90a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#e8a91c"/><path d="M0 40h160v76a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#f8c840"/><text x="80" y="164">Projects</text></g>
+    <g transform="translate(592 240)"><path d="M0 16a8 8 0 0 1 8-8h48l14 14h82a8 8 0 0 1 8 8v90a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#e8a91c"/><path d="M0 40h160v76a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#f8c840"/><text x="80" y="164">Invoices</text></g>
+    <g transform="translate(812 240)"><path d="M0 16a8 8 0 0 1 8-8h48l14 14h82a8 8 0 0 1 8 8v90a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#e8a91c"/><path d="M0 40h160v76a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#f8c840"/><text x="80" y="164">Notes</text></g>
+    <g transform="translate(1032 240)"><path d="M0 16a8 8 0 0 1 8-8h48l14 14h82a8 8 0 0 1 8 8v90a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#e8a91c"/><path d="M0 40h160v76a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#f8c840"/><text x="80" y="164">Design</text></g>
+    <g transform="translate(1252 240)"><path d="M0 16a8 8 0 0 1 8-8h48l14 14h82a8 8 0 0 1 8 8v90a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#e8a91c"/><path d="M0 40h160v76a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#f8c840"/><text x="80" y="164">Archive</text></g>
+    <g transform="translate(372 470)"><rect x="24" width="112" height="136" rx="6" fill="#f3f3f3"/><path d="M48 40h64M48 64h64M48 88h40" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/><text x="80" y="184">resume.pdf</text></g>
+    <g transform="translate(592 470)"><rect x="24" width="112" height="136" rx="6" fill="#2f7bd8"/><path d="M48 40h64M48 64h64M48 88h40" stroke="#cfe3ff" stroke-width="6" stroke-linecap="round"/><text x="80" y="184">plan.docx</text></g>
+    <g transform="translate(812 470)"><rect x="24" width="112" height="136" rx="6" fill="#1f8f4e"/><path d="M48 40h64M48 64h64M48 88h40" stroke="#c9f0d8" stroke-width="6" stroke-linecap="round"/><text x="80" y="184">budget.xlsx</text></g>
+  </g>
+  <!-- Status bar -->
+  <text x="324" y="876" fill="#8a8a8a" font-family="Segoe UI, Arial, sans-serif" font-size="17">8 items</text>
+</svg>
