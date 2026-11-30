@@ -31,7 +31,7 @@ const MOBILE_HINTS: {
   opensMenu?: boolean;
 }[] = [
   { icon: CompassDuotone, text: "tap to explore", opensMenu: true },
-  { icon: CoffeeDuotone, text: "buy me a coffee", href: "/coffee" },
+  { icon: CoffeeDuotone, text: "buy me a coffee", href: "/donate" },
 ];
 
 const contentVariants: Variants = {

@@ -1,4 +1,4 @@
-// Alternative ways to support me, shown on /coffee under the Buy Me a Coffee widget.
+// Alternative ways to support me, shown on /donate under the Buy Me a Coffee widget.
 // Fill in the values below. Empty fields are hidden in production
 // (in dev they show a placeholder so you can see the layout).
 // A method with no filled fields is hidden entirely.

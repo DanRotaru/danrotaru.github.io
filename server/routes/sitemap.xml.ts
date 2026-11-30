@@ -31,7 +31,7 @@ function entries(): SitemapEntry[] {
     { url: url("/about"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/projects"), lastModified: lastProject, changeFrequency: "weekly", priority: 0.8 },
     { url: url("/blog"), lastModified: lastPost, changeFrequency: "weekly", priority: 0.8 },
-    ...["/contact", "/coffee", "/toolbox", "/links"].map((path) => ({
+    ...["/contact", "/donate", "/toolbox", "/links"].map((path) => ({
       url: url(path),
       changeFrequency: "weekly" as const,
       priority: 0.5,

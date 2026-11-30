@@ -6,7 +6,7 @@ const WIDGET_URL = "https://buymeacoffee.com/widget/page/danrotaru";
 usePageMeta({
   title: `Buy Me a Coffee | Support My Work - ${site.name}`,
   description: "Enjoying the articles, projects or open-source code? Buy me a coffee to support what I build next.",
-  path: "/coffee",
+  path: "/donate",
   label: "Buy Me a Coffee",
 });
 </script>

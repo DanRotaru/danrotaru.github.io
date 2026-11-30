@@ -76,4 +76,4 @@ export const moreNav: { id: string; label: string; items: MoreNavItem[] } = {
 };
 
 /** Call-to-action button at the end of the pill nav. */
-export const navCta = { href: "/coffee", label: "Buy me a coffee" };
+export const navCta = { href: "/donate", label: "Buy me a coffee" };

@@ -124,12 +124,20 @@ export default defineNuxtConfig({
     },
   },
 
+  // Old URLs. GitHub Pages can't send real 301s, so the prerendered page is an
+  // instant meta-refresh redirect (search engines treat it as permanent).
+  routeRules: {
+    "/coffee": { redirect: { to: "/donate", statusCode: 301 } },
+  },
+
   // Fully static output (`nuxt generate` -> .output/public).
   nitro: {
     prerender: {
       crawlLinks: true,
       routes: [
         "/",
+        // Not linked anywhere anymore, so the crawler won't find it on its own.
+        "/coffee",
         "/sitemap.xml",
         "/robots.txt",
         "/llms.txt",
