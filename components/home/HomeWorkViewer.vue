@@ -26,6 +26,9 @@ const open = defineModel<boolean>("open", { required: true });
 const dialog = ref<HTMLDialogElement | null>(null);
 const panel = ref<HTMLElement | null>(null);
 const backdrop = ref<HTMLElement | null>(null);
+const controls = ref<HTMLElement | null>(null);
+/** Close / prev / next sit outside the panel when the side gutters fit them. */
+const outside = ref(false);
 const index = ref(0);
 const closing = ref(false);
 const count = computed(() => props.shots.length);
@@ -80,8 +83,13 @@ const toFrame = (b: Box) => ({
   borderRadius: b.radius,
 });
 
+// Button (40) + gap to the panel (40) + gap to the viewport edge (16).
+const OUTSIDE_GUTTER = 96;
+
 function applyBox(b: Box) {
   if (panel.value) Object.assign(panel.value.style, toFrame(b));
+  if (controls.value) Object.assign(controls.value.style, toFrame(b));
+  outside.value = window.innerWidth >= 768 && b.left >= OUTSIDE_GUTTER;
 }
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -300,47 +308,57 @@ const fit = (shot: Shot) => (Math.abs(shot.width / shot.height / aspect.value - 
             </div>
           </div>
 
+          <div v-if="count > 1" class="home-work-viewer__pager home-work-viewer__chrome">
+            <button
+              v-for="(shot, i) in shots"
+              :key="shot.src"
+              type="button"
+              :aria-label="`Show screenshot ${i + 1} of ${count}`"
+              :aria-current="i === index"
+              :class="['home-work-viewer__dot', { 'home-work-viewer__dot--active': i === index }]"
+              @click="go(i)"
+              />
+          </div>
+        </div>
+      </div>
+
+      <!-- Not clipped by the panel, so the buttons can sit beside it. -->
+      <div ref="controls" :class="['home-work-viewer__controls', { 'home-work-viewer__controls--outside': outside }]">
+        <button
+          type="button"
+          class="home-work-viewer__btn home-work-viewer__btn--close home-work-viewer__chrome"
+          aria-label="Close fullscreen"
+          @click="hide"
+        >
+          <IconXLucide class="home-work-viewer__icon" aria-hidden="true" />
+        </button>
+
+        <template v-if="count > 1">
           <button
             type="button"
-            class="home-work-viewer__btn home-work-viewer__btn--close home-work-viewer__chrome"
-            aria-label="Close fullscreen"
-            @click="hide"
+            class="home-work-viewer__btn home-work-viewer__btn--prev home-work-viewer__chrome"
+            aria-label="Previous screenshot"
+            :disabled="index === 0"
+            @click="go(index - 1)"
           >
-            <IconXLucide class="home-work-viewer__icon" aria-hidden="true" />
+            <svg class="home-work-viewer__icon home-work-viewer__icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="home-work-viewer__shaft" d="M3 12h14" />
+              <path class="home-work-viewer__head" d="m9 18-6-6 6-6" />
+            </svg>
           </button>
-
-          <template v-if="count > 1">
-            <button
-              type="button"
-              class="home-work-viewer__btn home-work-viewer__btn--prev home-work-viewer__chrome"
-              aria-label="Previous screenshot"
-              :disabled="index === 0"
-              @click="go(index - 1)"
-            >
-              <IconChevronLeftLucide class="home-work-viewer__icon" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              class="home-work-viewer__btn home-work-viewer__btn--next home-work-viewer__chrome"
-              aria-label="Next screenshot"
-              :disabled="index === count - 1"
-              @click="go(index + 1)"
-            >
-              <IconChevronRightLucide class="home-work-viewer__icon" aria-hidden="true" />
-            </button>
-            <div class="home-work-viewer__pager home-work-viewer__chrome">
-              <button
-                v-for="(shot, i) in shots"
-                :key="shot.src"
-                type="button"
-                :aria-label="`Show screenshot ${i + 1} of ${count}`"
-                :aria-current="i === index"
-                :class="['home-work-viewer__dot', { 'home-work-viewer__dot--active': i === index }]"
-                @click="go(i)"
-              />
-            </div>
-          </template>
-        </div>
+          <button
+            type="button"
+            class="home-work-viewer__btn home-work-viewer__btn--next home-work-viewer__chrome"
+            aria-label="Next screenshot"
+            :disabled="index === count - 1"
+            @click="go(index + 1)"
+          >
+            <svg class="home-work-viewer__icon home-work-viewer__icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="home-work-viewer__shaft" d="M21 12H7" />
+              <path class="home-work-viewer__head" d="m15 18 6-6-6-6" />
+            </svg>
+          </button>
+        </template>
       </div>
     </dialog>
   </Teleport>
@@ -400,6 +418,17 @@ const fit = (shot: Shot) => (Math.abs(shot.width / shot.height / aspect.value - 
         inset 0 1px 0 #ffffff29,
         0 0 0 1px #ffffff12,
         0 40px 100px -20px #000000e6;
+    }
+  }
+
+  // Same box as the panel (set from JS) but not clipped; only the buttons take clicks.
+  &__controls {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
     }
   }
 
@@ -474,46 +503,40 @@ const fit = (shot: Shot) => (Math.abs(shot.width / shot.height / aspect.value - 
     }
   }
 
+  // Icon-only buttons; a soft shadow keeps them readable over screenshots.
   &__btn {
     position: absolute;
     z-index: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
     color: #fff;
     cursor: pointer;
     border-radius: 999px;
-    background-color: rgb(13 13 15 / 0.45);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
-    backdrop-filter: blur(8px);
+    opacity: 0.75;
+    filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.5));
     transition:
-      background-color var(--duration-default) var(--ease-default),
+      opacity var(--duration-default) var(--ease-default),
       scale var(--duration-default) var(--ease-default);
     @include focus-ring;
 
-    @include mq(md) {
-      width: 40px;
-      height: 40px;
-    }
-
     @include hover {
-      background-color: rgb(13 13 15 / 0.7);
-      scale: 1.06;
+      opacity: 1;
     }
 
     &:active {
-      scale: 0.96;
+      scale: 0.92;
     }
 
     // Dimmed via colour, not opacity, so it still fades with the controls.
     &:disabled {
-      color: rgb(255 255 255 / 0.35);
-      background-color: rgb(13 13 15 / 0.25);
+      color: rgb(255 255 255 / 0.3);
       pointer-events: none;
     }
 
+    // Inside: clear of the bezel (4 / 8px padding).
     &--close {
       top: 8px;
       right: 8px;
@@ -542,15 +565,79 @@ const fit = (shot: Shot) => (Math.abs(shot.width / shot.height / aspect.value - 
     &--next {
       right: 16px;
     }
+
+    // Outside: in the gutters beside the panel.
+    .home-work-viewer__controls--outside & {
+      &--close {
+        top: 0;
+        right: auto;
+        left: calc(100% + 40px);
+      }
+
+      &--prev {
+        right: calc(100% + 40px);
+        left: auto;
+      }
+
+      &--next {
+        right: auto;
+        left: calc(100% + 40px);
+      }
+    }
   }
 
   &__icon {
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
 
     @include mq(md) {
-      width: 20px;
-      height: 20px;
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  // Chevron at rest; on hover the line draws in behind it to make an arrow.
+  &__head,
+  &__shaft {
+    transition:
+      translate 0.3s var(--ease-default),
+      scale 0.3s var(--ease-default),
+      opacity 0.2s var(--ease-default);
+    transform-box: fill-box;
+  }
+
+  &__shaft {
+    opacity: 0;
+    scale: 0 1;
+
+    // Draws from the tail towards the head.
+    .home-work-viewer__btn--prev & {
+      transform-origin: right center;
+    }
+
+    .home-work-viewer__btn--next & {
+      transform-origin: left center;
+    }
+  }
+
+  &__head {
+    .home-work-viewer__btn--prev & {
+      translate: 4px 0;
+    }
+
+    .home-work-viewer__btn--next & {
+      translate: -4px 0;
+    }
+  }
+
+  @media (hover: hover) {
+    .home-work-viewer__btn:hover .home-work-viewer__shaft {
+      opacity: 1;
+      scale: 1 1;
+    }
+
+    .home-work-viewer__btn:hover .home-work-viewer__head {
+      translate: 0 0;
     }
   }
 
