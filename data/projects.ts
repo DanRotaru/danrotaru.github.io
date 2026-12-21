@@ -283,7 +283,7 @@ export const sideProjects: WorkItem[] = [
     tagline: "Change your monitor's refresh rate in one click",
     description:
       "An open-source, lightweight Windows desktop app for quickly changing your monitor's refresh rate.",
-    tech: ["Desktop app", "Windows", "Open source"],
+    tech: ["Desktop app", "Windows", "C#", "Open source"],
     highlights: ["Switch refresh rate from the tray", "Lightweight, no bloat", "Open source on GitHub"],
     shots: ["refresh-rate-switcher.webp"],
     size: [1280, 720],
