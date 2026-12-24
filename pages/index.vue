@@ -15,7 +15,6 @@ usePageMeta({
   <HomeEducationPrinciples />
   <HomeReadingTime />
   <HomeCareerCycling />
-  <HomeLislex />
   <HomeHora />
   <HomeFacts />
   <HomeQuote />

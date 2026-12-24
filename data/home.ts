@@ -872,49 +872,6 @@ export const homeHoraCards = {
   },
 };
 
-// Lislex card ("Now at Lislex"): my current full-time job in Chișinău.
-// Only known facts: Lislex, Chișinău, full-time employee. Before: remote for UK/US teams.
-// No invented product, title, team size, address or start date.
-
-interface HomeLislexRow {
-  label: string;
-  value: string;
-}
-
-interface HomeLislexNowCard {
-  eyebrow: string;
-  title: string;
-  /** Company logo (public path). */
-  logo: string;
-  company: string;
-  holder: string;
-  rows: HomeLislexRow[];
-  status: string;
-  tags: string[];
-  caption: string;
-}
-
-interface HomeLislexCards {
-  now: HomeLislexNowCard;
-}
-
-export const homeLislexCards: HomeLislexCards = {
-  now: {
-    eyebrow: "Day job",
-    title: "Now at Lislex",
-    logo: "/static/icons/lislex.png",
-    company: "Lislex",
-    holder: "Dan Rotaru",
-    rows: [
-      { label: "City", value: "Chișinău" },
-      { label: "Type", value: "Full-time" },
-    ],
-    status: "Now",
-    tags: ["Lislex", "Chișinău", "Full-time", "Now"],
-    caption: "Where I work these days",
-  },
-};
-
 // ---------------------------------------------------------------------------
 // "Know about me" section: intro copy, social links and a deck of fun-fact
 // cards you can draw from.
@@ -943,7 +900,7 @@ export const homeFacts = {
   paragraphs: [
     "I'm Dan Rotaru, an full-stack engineer who builds complex apps (mostly web) end to end, from pixel-perfect UI to the LLM pipelines that power them. I care about how things look as much as how they work, so I like taking a product from the first sketch to production.",
     "Off the keyboard, I'm on the bike, out for a run, or deep in a playlist.",
-    "Currently building at Lislex, in Chișinău.",
+    "Based in Chișinău, Moldova.",
   ],
   links: [
     { label: "LinkedIn", handle: "dan-rotaru", href: site.socials.linkedin, icon: "linkedin" },
@@ -956,8 +913,8 @@ export const homeFacts = {
     drawLabel: "Draw the next fun fact",
     counterLabel: "Fact",
     cards: [
-      { tag: "Origin", text: "I built my first website before I knew what HTML stood for.", note: "view-source!" },
-      { tag: "Habit", text: "Every new project starts in a paper notebook, never in an editor.", note: "pen > IDE" },
+      { tag: "Habit", text: "Every new project starts in a simple text editor, not in an IDE.", note: "notepad > IDE" },
+      { tag: "Workflow", text: "First I plan, then I execute.", note: "plan > code" },
       { tag: "Music", text: "I can code to the same album on repeat for a whole week.", note: "on loop" },
       { tag: "Languages", text: "I switch between Romanian, Russian and English mid-sentence.", note: "salut!" },
       { tag: "Hot take", text: "The best feature is often the one you decide not to build.", note: "less is more" },

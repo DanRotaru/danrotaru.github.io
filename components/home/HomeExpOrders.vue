@@ -78,7 +78,7 @@ $card: ".home-bento-card";
   &__grid {
     position: absolute;
     right: 20px;
-    bottom: 20px;
+    bottom: 44px;
     display: grid;
     grid-template-columns: repeat(10, 8px);
     gap: 4.8px;

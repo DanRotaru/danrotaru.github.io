@@ -19,7 +19,7 @@ export const keywords = [
   "Dan Rotaru portfolio", "DanRotaru portfolio", "Dan Rotaru website", "DanRotaru website",
   "Dan Rotaru programmer", "DanRotaru programmer", "Dan Rotaru web developer", "DanRotaru web developer",
   "Dan Rotaru dev", "DanRotaru dev", "Dan Rotaru js", "DanRotaru js", "Dan Rotaru projects",
-  "Dan Rotaru story", "DanRotaru story", "Dan Rotaru blog", "Dan Rotaru Lislex",
+  "Dan Rotaru story", "DanRotaru story", "Dan Rotaru blog",
   // Role
   "personal website", "portfolio", "creative developer", "developer with a creative edge", "creative edge",
   "Software Engineer", "full-stack", "full-stack web developer", "full-stack engineer", "AI full-stack engineer",
@@ -63,7 +63,6 @@ export function siteJsonLd() {
         email: `mailto:${site.email}`,
         jobTitle: "Full-Stack Engineer",
         description: site.description,
-        worksFor: { "@type": "Organization", name: "Lislex" },
         alumniOf: { "@type": "CollegeOrUniversity", name: "Technical University of Moldova", url: "https://utm.md/en/" },
         address: { "@type": "PostalAddress", addressLocality: "Chisinau", addressCountry: "MD" },
         knowsAbout: [
