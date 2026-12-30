@@ -58,7 +58,7 @@ const gradients: Record<HomeWorkAccent, string> = {
 type SideProjectInput = {
   slug: string;
   title: string;
-  category: "Web app" | "Web tool" | "Chrome extension" | "Desktop app" | "Windhawk mod" | "Library";
+  category: "Web app" | "Web tool" | "Chrome extension" | "Desktop app" | "Windhawk mod" | "Mailspring theme" | "Library";
   /** "YYYY-MM". */
   launched: string;
   tagline: string;
@@ -167,6 +167,38 @@ export const sideProjects: WorkItem[] = [
     accent: "pink",
     liveUrl: "https://movie-shuffle.dan13.me/",
     linkLabel: "Open the app",
+  }),
+  sideProject({
+    slug: "mailspring-next",
+    title: "Next Theme for Mailspring",
+    category: "Mailspring theme",
+    launched: "2026-12",
+    tagline: "A calmer Mailspring, in the color you like",
+    description:
+      "A clean, modern theme for the Mailspring email client, with light and dark modes, sender avatars and a collapsible sidebar built in. No extra plugins needed, and you can try it live on the website.",
+    tech: ["Mailspring theme", "JS/TS", "Open source"],
+    highlights: [
+      "Eleven color themes, each in light and dark",
+      "Sender photos and company logos next to each email",
+      "Collapsible sidebar and customizable top bar",
+      "Four icon packs, accent colors and custom CSS",
+    ],
+    shots: [
+      "demo.gif",
+      "dark-mode.webp",
+      "light-mode.webp",
+      "theme-settings.webp",
+      "collapsed-sidebar.webp",
+      "purple-light.webp",
+      "purple-dark.webp",
+      "green-dark.webp",
+      "red-dark.webp",
+    ],
+    size: [1860, 1164],
+    accent: "purple",
+    liveUrl: "https://dan13.me/mailspring-next/",
+    repoUrl: "https://github.com/DanRotaru/mailspring-next",
+    linkLabel: "Try it live",
   }),
   sideProject({
     slug: "route-distance",
